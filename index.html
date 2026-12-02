@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kamlar — Warm Storefront, Daraja M-Pesa &amp; 6 AI Employees</title>
+  <style>
+    :root {
+      --bg-primary: #18110C;
+      --bg-secondary: #241912;
+      --bg-card: #2C1F16;
+      --bg-elevated: #36261B;
+      --text-primary: #F7EFE6;
+      --text-secondary: #D8C4B0;
+      --text-muted: #A68E77;
+      --accent-primary: #C85A32;
+      --accent-secondary: #D99B26;
+      --border-subtle: rgba(217, 155, 38, 0.22);
+      --shadow-warm: 0 18px 40px rgba(10, 6, 3, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #FAF5EE;
+      --bg-secondary: #F2E8DC;
+      --bg-card: #FFFFFF;
+      --bg-elevated: #F7EFE4;
+      --text-primary: #23170F;
+      --text-secondary: #523B2B;
+      --text-muted: #7C614E;
+      --accent-primary: #B84A24;
+      --accent-secondary: #B57912;
+      --border-subtle: rgba(184, 74, 36, 0.2);
+      --shadow-warm: 0 14px 32px rgba(45, 26, 12, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg-primary) 88%, transparent);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+    .brand-sub { font-size: 0.72rem; color: var(--accent-secondary); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
+
+    nav.nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.92rem; font-weight: 600; color: var(--text-secondary); }
+    nav.nav-links a:hover { color: var(--accent-secondary); }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent-secondary); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); color: #FFF9F2; border: none; }
+    .btn-mpesa { background: #1E7E34; color: #FFFFFF; border: none; }
+
+    .hero {
+      padding: 52px 0 40px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at top right, rgba(217, 155, 38, 0.14), transparent 55%),
+                  radial-gradient(circle at left bottom, rgba(200, 90, 50, 0.14), transparent 50%);
+    }
+
+    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 28px; align-items: center; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-secondary);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 { font-size: clamp(2.1rem, 4.3vw, 3.3rem); line-height: 1.12; font-weight: 800; margin-bottom: 16px; }
+    .hero h1 span { color: var(--accent-secondary); }
+    .hero p { color: var(--text-secondary); font-size: 1.02rem; max-width: 58ch; margin-bottom: 24px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+
+    .metrics-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .metric-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 14px; box-shadow: var(--shadow-warm); }
+    .metric-val { font-size: 1.25rem; font-weight: 800; color: var(--accent-secondary); }
+    .metric-lbl { font-size: 0.78rem; color: var(--text-muted); }
+
+    .hero-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 20px; padding: 22px; box-shadow: var(--shadow-warm); }
+    .hero-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .live-pill { font-size: 0.75rem; font-weight: 700; color: #6EE7B7; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); padding: 4px 10px; border-radius: 999px; }
+
+    .mini-roster { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+    .mini-agent { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 10px 12px; cursor: pointer; }
+    .mini-agent strong { display: block; font-size: 0.9rem; }
+    .mini-agent span { font-size: 0.75rem; color: var(--text-muted); }
+
+    section.band { padding: 52px 0; border-bottom: 1px solid var(--border-subtle); }
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+    .section-head h2 { font-size: 1.75rem; font-weight: 800; }
+    .section-head p { color: var(--text-secondary); max-width: 56ch; font-size: 0.94rem; }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .filter-btn.active { background: var(--accent-primary); color: #FFF9F2; border-color: var(--accent-primary); }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-warm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .art-banner {
+      height: 108px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(200, 90, 50, 0.24), rgba(217, 155, 38, 0.22));
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px;
+    }
+
+    .tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-secondary); }
+    .price-row { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border-subtle); }
+    .price-val { font-weight: 800; font-size: 1.05rem; color: var(--accent-secondary); }
+
+    .agent-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .agent-badge { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--accent-secondary); }
+
+    .agent-console { margin-top: 24px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 20px; box-shadow: var(--shadow-warm); }
+    .console-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+    input, select {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .console-bar input { flex: 1; min-width: 220px; }
+    .console-output { margin-top: 14px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px; font-size: 0.92rem; color: var(--text-secondary); min-height: 64px; }
+
+    .admin-panel { display: none; margin-top: 20px; }
+    .admin-panel.unlocked { display: block; }
+
+    table.admin-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 12px; }
+    table.admin-table th, table.admin-table td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border-subtle); }
+
+    footer { padding: 36px 0 48px; color: var(--text-muted); font-size: 0.88rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(10, 6, 3, 0.72); display: none; align-items: center; justify-content: center; z-index: 60; padding: 18px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { width: 100%; max-width: 520px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 22px; box-shadow: var(--shadow-warm); max-height: 88vh; overflow-y: auto; }
+    .bag-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border-subtle); font-size: 0.9rem; }
+
+    .zuri-fab { position: fixed; right: 20px; bottom: 20px; z-index: 50; border-radius: 999px; padding: 12px 18px; box-shadow: var(--shadow-warm); }
+
+    @media (max-width: 1024px) {
+      .grid-4, .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .grid-4, .grid-3, .metrics-row { grid-template-columns: 1fr; }
+      nav.nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-label="Kamlar Monogram">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="#2C1F16" stroke="#D99B26" stroke-width="2" />
+          <path d="M12 11V29M22 11L13.5 20L22 29M27 11V29H32" stroke="#D99B26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="29.5" cy="14.5" r="2.2" fill="#C85A32" />
+        </svg>
+        <div>
+          <div class="brand-title">Kamlar</div>
+          <div class="brand-sub">Warm Goods · 6 AI Staff</div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#storefront">Storefront</a>
+        <a href="#ai-team">6 AI Employees</a>
+        <a href="#admin-hq">Sole-Admin HQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn" onclick="toggleCurrency()">KES / USD</button>
+        <button class="btn" id="themeBtn" onclick="toggleTheme()">Light Mode</button>
+        <button class="btn btn-primary" onclick="openBagModal()">Bag (<span id="bagCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Kamlar Commerce · Daraja M-Pesa &amp; 6 AI Employees</div>
+        <h1>Warm Craft &amp; <span>Autonomous</span> Storefront Operations.</h1>
+        <p>
+          Small-batch East African roasts, kiln-fired ceramics, full-grain leather goods, and precision brew gear —
+          operated 24/7 by Zuri, Kofi, Amara, Tariq, Nia, and Baraka with live Safaricom M-Pesa STK Push integration.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#storefront">Explore Storefront</a>
+          <a class="btn" href="#admin-hq">Open Sole-Admin HQ</a>
+        </div>
+        <div class="metrics-row">
+          <div class="metric-box">
+            <div class="metric-val">6 AI</div>
+            <div class="metric-lbl">Full-Time Digital Staff</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">Daraja API</div>
+            <div class="metric-lbl">Safaricom STK Push</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">Sole-Admin</div>
+            <div class="metric-lbl">Protected Command HQ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-top">
+          <strong>Kamlar AI Shift Roster</strong>
+          <span class="live-pill">6/6 Active</span>
+        </div>
+        <p style="font-size: 0.86rem; color: var(--text-secondary);">
+          Click any AI team member to assign a task or inspect live stock, pricing, and M-Pesa reconciliation.
+        </p>
+        <div class="mini-roster" id="heroRoster"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="storefront">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="tag">Curated Catalog</span>
+          <h2>Kamlar Warm Essentials</h2>
+        </div>
+        <p>
+          Filter by collection, toggle KES/USD pricing, and apply promo codes <strong>KAMLAR10</strong> (10% off) or <strong>VIP15</strong> (15% off).
+        </p>
+      </div>
+
+      <div class="filters">
+        <button class="btn filter-btn active" onclick="setCategory('All', this)">All</button>
+        <button class="btn filter-btn" onclick="setCategory('Specialty Coffee', this)">Specialty Coffee</button>
+        <button class="btn filter-btn" onclick="setCategory('Artisan Home', this)">Artisan Home</button>
+        <button class="btn filter-btn" onclick="setCategory('Leather & Craft', this)">Leather &amp; Craft</button>
+        <button class="btn filter-btn" onclick="setCategory('Smart Tech', this)">Smart Tech</button>
+      </div>
+
+      <div class="grid-4" id="productGrid"></div>
+    </div>
+  </section>
+
+  <section class="band" id="ai-team">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="tag">Autonomous Workforce</span>
+          <h2>Meet Your 6 Full-Time AI Employees</h2>
+        </div>
+        <p>
+          Each specialist manages a core store operation and logs every action to the Kamlar database.
+        </p>
+      </div>
+
+      <div class="grid-3" id="aiTeamGrid"></div>
+
+      <div class="agent-console">
+        <div class="agent-top">
+          <strong>Direct AI Staff Command Terminal</strong>
+          <span class="tag" id="activeAgentLabel">Speaking with: Zuri</span>
+        </div>
+        <div class="console-bar">
+          <select id="agentSelect" onchange="syncSelectedAgent()"></select>
+          <input id="agentPromptInput" type="text" placeholder="Give Zuri, Kofi, Amara, Tariq, Nia, or Baraka a task..." onkeydown="if(event.key==='Enter') sendAgentPrompt()" />
+          <button class="btn btn-primary" onclick="sendAgentPrompt()">Run Task</button>
+        </div>
+        <div class="console-output" id="agentConsoleOutput">
+          Karibu Kamlar! Select any AI employee above or type a command to test live backend execution.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="admin-hq">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="tag">Sole-Administrator Control Room</span>
+          <h2>Kamlar Executive HQ &amp; 6-AI Audit</h2>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <input id="adminKeyInput" type="password" placeholder="Admin Passcode (kamlar-admin-2026)" />
+          <button class="btn btn-primary" onclick="unlockAdminHQ()">Unlock HQ</button>
+        </div>
+      </div>
+
+      <div id="adminPanel" class="admin-panel">
+        <div class="metrics-row" id="adminKpiRow" style="margin-bottom:20px;"></div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <h3>Live Inventory &amp; Price Controls (Managed with Kofi &amp; Amara)</h3>
+          <div style="overflow-x:auto;">
+            <table class="admin-table" id="adminStockTable"></table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <h3>M-Pesa STK Push &amp; Card Orders Ledger (Reconciled by Tariq)</h3>
+          <div style="overflow-x:auto;">
+            <table class="admin-table" id="adminOrdersTable"></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>6 AI Employees Execution Audit Log</h3>
+          <div id="adminLogsList" style="font-size:0.88rem; color:var(--text-secondary);"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><strong>Kamlar</strong> — Warm Editorial Commerce &amp; Autonomous AI Operations.</div>
+      <div>Built by <strong>Meshlink SOLUTIONS</strong> · meshlinksolutions@gmail.com · +254741913043</div>
+    </div>
+  </footer>
+
+  <button class="btn btn-primary zuri-fab" onclick="selectAgentAndFocus('zuri')">Ask Zuri</button>
+
+  <div class="modal-backdrop" id="bagModal">
+    <div class="modal-box">
+      <div class="agent-top" style="margin-bottom: 12px;">
+        <h3>Your Kamlar Bag</h3>
+        <button class="btn" onclick="closeBagModal()">Close</button>
+      </div>
+      <div id="bagItemsContainer"></div>
+      <div style="margin-top: 14px; display: grid; gap: 10px;">
+        <input id="promoInput" type="text" placeholder="Promo code (KAMLAR10 or VIP15)" oninput="renderBag()" />
+        <input id="customerNameInput" type="text" placeholder="Full name" />
+        <input id="customerContactInput" type="text" placeholder="M-Pesa phone (e.g. 0741913043 or 254741913043)" />
+        <select id="paymentMethodInput">
+          <option value="M-Pesa STK Push">Safaricom M-Pesa STK Push</option>
+          <option value="Card Settlement">Card Settlement</option>
+        </select>
+        <div id="bagSummaryText" style="font-size: 0.92rem; color: var(--text-secondary);"></div>
+        <button class="btn btn-mpesa" onclick="submitCheckout()">Pay &amp; Trigger STK Push</button>
+        <div id="checkoutResult" style="font-size: 0.88rem; color: var(--accent-secondary);"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let PRODUCTS = [];
+    let AI_STAFF = [];
+    let currency = "KES";
+    let category = "All";
+    let bag = [];
+
+    async function initApp() {
+      const res = await fetch("/api/catalog");
+      const data = await res.json();
+      PRODUCTS = data.items || [];
+      AI_STAFF = data.ai_team || [];
+      renderProducts();
+      renderAIStaff();
+    }
+
+    function formatMoney(kesVal, usdVal) {
+      return currency === "USD" ? `$${Number(usdVal).toFixed(2)}` : `KES ${Number(kesVal).toLocaleString()}`;
+    }
+
+    function toggleCurrency() {
+      currency = currency === "KES" ? "USD" : "KES";
+      renderProducts();
+      renderBag();
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      document.getElementById("themeBtn").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+    }
+
+    function setCategory(cat, btnEl) {
+      category = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const list = category === "All" ? PRODUCTS : PRODUCTS.filter(p => p.category === category);
+      grid.innerHTML = list.map(p => `
+        <div class="card">
+          <div class="art-banner">
+            <span class="tag">${p.badge}</span>
+            <span style="font-size:0.78rem; color:var(--text-muted);">${p.stock} in stock</span>
+          </div>
+          <div>
+            <h3 style="font-size:1.05rem; margin-bottom:6px;">${p.name}</h3>
+            <p style="font-size:0.86rem; color:var(--text-secondary);">${p.desc}</p>
+          </div>
+          <div class="price-row">
+            <span class="price-val">${formatMoney(p.price_kes, p.price_usd)}</span>
+            <button class="btn btn-primary" onclick="addToBag('${p.sku}')">Add to Bag</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAIStaff() {
+      document.getElementById("heroRoster").innerHTML = AI_STAFF.map(a => `
+        <div class="mini-agent" onclick="selectAgentAndFocus('${a.id}')">
+          <strong>${a.name}</strong>
+          <span>${a.role.split(" ")[0]} · ${a.status}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("aiTeamGrid").innerHTML = AI_STAFF.map(a => `
+        <div class="card">
+          <div class="agent-top">
+            <div>
+              <h3 style="font-size:1.1rem;">${a.name}</h3>
+              <div style="font-size:0.82rem; color:var(--accent-secondary); font-weight:600;">${a.role}</div>
+            </div>
+            <span class="agent-badge">${a.status}</span>
+          </div>
+          <p style="font-size:0.85rem; color:var(--text-secondary);">${a.greeting}</p>
+          <div style="font-size:0.76rem; color:var(--text-muted);">${a.kpi}</div>
+          <button class="btn" onclick="selectAgentAndFocus('${a.id}')">Command ${a.name}</button>
+        </div>
+      `).join("");
+
+      const select = document.getElementById("agentSelect");
+      select.innerHTML = AI_STAFF.map(a => `<option value="${a.id}">${a.name} — ${a.role}</option>`).join("");
+      syncSelectedAgent();
+    }
+
+    function syncSelectedAgent() {
+      const id = document.getElementById("agentSelect").value;
+      const agent = AI_STAFF.find(a => a.id === id) || AI_STAFF[0];
+      if (agent) {
+        document.getElementById("activeAgentLabel").textContent = `Speaking with: ${agent.name}`;
+      }
+    }
+
+    function selectAgentAndFocus(id) {
+      document.getElementById("agentSelect").value = id;
+      syncSelectedAgent();
+      document.getElementById("ai-team").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("agentPromptInput").focus();
+    }
+
+    async function sendAgentPrompt() {
+      const agentId = document.getElementById("agentSelect").value;
+      const input = document.getElementById("agentPromptInput");
+      const prompt = input.value.trim();
+      if (!prompt) return;
+
+      const out = document.getElementById("agentConsoleOutput");
+      out.textContent = "Executing...";
+      const res = await fetch("/api/agents/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ agent_id: agentId, prompt })
+      });
+      const data = await res.json();
+      out.innerHTML = `<strong>You:</strong> ${escapeHtml(prompt)}<br/><br/><strong>${escapeHtml(data.reply)}</strong>`;
+      input.value = "";
+    }
+
+    function addToBag(sku) {
+      const existing = bag.find(item => item.sku === sku);
+      if (existing) existing.qty += 1;
+      else bag.push({ sku, qty: 1 });
+      document.getElementById("bagCount").textContent = bag.reduce((acc, i) => acc + i.qty, 0);
+      renderBag();
+    }
+
+    function openBagModal() {
+      renderBag();
+      document.getElementById("bagModal").classList.add("open");
+    }
+
+    function closeBagModal() {
+      document.getElementById("bagModal").classList.remove("open");
+    }
+
+    function renderBag() {
+      const container = document.getElementById("bagItemsContainer");
+      const summary = document.getElementById("bagSummaryText");
+      if (!bag.length) {
+        container.innerHTML = `<p style="color:var(--text-muted); font-size:0.9rem;">Your bag is empty.</p>`;
+        summary.textContent = "";
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = bag.map(entry => {
+        const p = PRODUCTS.find(x => x.sku === entry.sku);
+        const unit = currency === "USD" ? p.price_usd : p.price_kes;
+        const line = unit * entry.qty;
+        subtotal += line;
+        return `
+          <div class="bag-item">
+            <div><strong>${p.name}</strong><br/><span style="font-size:0.8rem; color:var(--text-muted);">Qty: ${entry.qty}</span></div>
+            <div>${currency === "USD" ? `$${line.toFixed(2)}` : `KES ${line.toLocaleString()}`}</div>
+          </div>
+        `;
+      }).join("");
+
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      const rate = code === "VIP15" ? 0.15 : (code === "KAMLAR10" ? 0.10 : 0);
+      const discount = subtotal * rate;
+      const total = subtotal - discount;
+
+      summary.textContent = currency === "USD"
+        ? `Subtotal: $${subtotal.toFixed(2)} | Discount: -$${discount.toFixed(2)} | Total: $${total.toFixed(2)}`
+        : `Subtotal: KES ${subtotal.toLocaleString()} | Discount: -KES ${discount.toLocaleString()} | Total: KES ${total.toLocaleString()}`;
+    }
+
+    async function submitCheckout() {
+      const name = document.getElementById("customerNameInput").value.trim() || "Kamlar Guest";
+      const contact = document.getElementById("customerContactInput").value.trim() || "254741913043";
+      const method = document.getElementById("paymentMethodInput").value;
+      const promo = document.getElementById("promoInput").value.trim();
+      const resultEl = document.getElementById("checkoutResult");
+
+      resultEl.textContent = "Initiating checkout & Daraja STK Push...";
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customer_name: name,
+          phone_or_email: contact,
+          payment_method: method,
+          currency,
+          items: bag,
+          promo_code: promo || null
+        })
+      });
+      const data = await res.json();
+      resultEl.textContent = `Order ${data.order_id} · ${data.status}. ${data.mpesa_message || ""}`;
+      bag = [];
+      document.getElementById("bagCount").textContent = "0";
+      renderBag();
+      initApp();
+    }
+
+    async function unlockAdminHQ() {
+      const key = document.getElementById("adminKeyInput").value.trim();
+      const res = await fetch("/api/admin/overview", { headers: { "X-Admin-Key": key } });
+      if (!res.ok) {
+        alert("Invalid Sole-Admin Passcode.");
+        return;
+      }
+      const data = await res.json();
+      document.getElementById("adminPanel").classList.add("unlocked");
+
+      document.getElementById("adminKpiRow").innerHTML = `
+        <div class="metric-box"><div class="metric-val">${data.kpis.total_orders}</div><div class="metric-lbl">Total Orders</div></div>
+        <div class="metric-box"><div class="metric-val">KES ${Number(data.kpis.revenue_kes).toLocaleString()}</div><div class="metric-lbl">KES Gross Volume</div></div>
+        <div class="metric-box"><div class="metric-val">${data.kpis.mpesa_configured ? "LIVE DARAJA" : "SANDBOX SIM"}</div><div class="metric-lbl">M-Pesa Gateway State</div></div>
+      `;
+
+      document.getElementById("adminStockTable").innerHTML = `
+        <tr><th>SKU</th><th>Product</th><th>Price (KES)</th><th>Stock</th><th>Action</th></tr>
+        ${data.products.map(p => `
+          <tr>
+            <td>${p.sku}</td>
+            <td>${escapeHtml(p.name)}</td>
+            <td><input id="price_${p.sku}" type="number" value="${p.price_kes}" style="width:105px;" /></td>
+            <td><input id="stock_${p.sku}" type="number" value="${p.stock}" style="width:80px;" /></td>
+            <td><button class="btn btn-primary" onclick="saveStock('${p.sku}')">Save</button></td>
+          </tr>
+        `).join("")}
+      `;
+
+      document.getElementById("adminOrdersTable").innerHTML = `
+        <tr><th>Order ID</th><th>Customer</th><th>Method</th><th>Total</th><th>Status</th></tr>
+        ${data.orders.map(o => `
+          <tr>
+            <td><strong>${o.id}</strong></td>
+            <td>${escapeHtml(o.customer_name)} (${escapeHtml(o.phone_or_email)})</td>
+            <td>${escapeHtml(o.payment_method)}</td>
+            <td>${o.currency} ${o.total}</td>
+            <td>${escapeHtml(o.status)}</td>
+          </tr>
+        `).join("")}
+      `;
+
+      document.getElementById("adminLogsList").innerHTML = data.agent_logs.map(l => `
+        <div class="bag-item">
+          <div><strong>${escapeHtml(l.agent_name)}</strong>: ${escapeHtml(l.prompt)}<br/><span style="color:var(--text-muted);">${escapeHtml(l.response)}</span></div>
+          <div style="font-size:0.75rem;">${l.created_at}</div>
+        </div>
+      `).join("") || "No AI task logs yet.";
+    }
+
+    async function saveStock(sku) {
+      const key = document.getElementById("adminKeyInput").value.trim();
+      const stock = parseInt(document.getElementById(`stock_${sku}`).value, 10);
+      const price_kes = parseFloat(document.getElementById(`price_${sku}`).value);
+      await fetch("/api/admin/stock", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Key": key },
+        body: JSON.stringify({ sku, stock, price_kes })
+      });
+      unlockAdminHQ();
+      initApp();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
