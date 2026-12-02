@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: kamlar-storefront
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: KAMLAR_ADMIN_KEY
+        value: "kamlar-admin-2026"
+      - key: MPESA_ENV
+        value: "sandbox"
+      - key: MPESA_SHORTCODE
+        value: "174379"
+      - key: MPESA_CONSUMER_KEY
+        sync: false
+      - key: MPESA_CONSUMER_SECRET
+        sync: false
+      - key: MPESA_PASSKEY
+        sync: false
+      - key: MPESA_CALLBACK_URL
+        sync: false
